@@ -2,6 +2,7 @@
 
 [![Nuclei v3.11+](https://img.shields.io/badge/Nuclei-v3.11%2B-6C47FF)](https://github.com/projectdiscovery/nuclei/releases)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-111827)](https://github.com/vercel-labs/skills)
+[![skills.sh](https://skills.sh/b/dariuxas/ncl-skill)](https://skills.sh/dariuxas/ncl-skill)
 [![Codex](https://img.shields.io/badge/Agent-Codex-10A37F)](https://openai.com/codex/)
 
 This [Agent Skill](https://github.com/vercel-labs/skills) adds version-aware [ProjectDiscovery Nuclei](https://github.com/projectdiscovery/nuclei) instructions to Codex.
