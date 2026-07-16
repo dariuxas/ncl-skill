@@ -1,0 +1,20 @@
+id: change-me-file-configuration
+
+info:
+  name: Change Me Product - Unsafe Local Configuration
+  author: change-me
+  severity: info
+  description: Demonstrates a bounded local configuration check. Replace every change-me value before use.
+  tags: change-me,file,audit
+
+file:
+  - extensions:
+      - conf
+      - ini
+    max-size: 1048576
+    no-recursive: true
+
+    matchers:
+      - type: regex
+        regex:
+          - '(?mi)^change-me-setting\s*=\s*unsafe$'

@@ -1,0 +1,12 @@
+# Keep this file beside workflow-detector.yaml and workflow-follow-up.yaml.
+id: change-me-workflow
+
+info:
+  name: Change Me Product - Conditional Workflow
+  author: change-me
+  severity: info
+
+workflows:
+  - template: workflow-detector.yaml
+    subtemplates:
+      - template: workflow-follow-up.yaml

@@ -1,0 +1,19 @@
+id: change-me-http-oob
+
+info:
+  name: Change Me Product - OOB Callback Detection
+  author: change-me
+  severity: info
+  description: Demonstrates minimum OAST correlation. Replace every change-me value and use an approved Interactsh service.
+  tags: change-me,http,oast
+
+http:
+  - method: GET
+    path:
+      - "{{RootURL}}/change-me-fetch?url=https://change-me.{{interactsh-url}}"
+
+    matchers:
+      - type: word
+        part: interactsh_protocol
+        words:
+          - "http"

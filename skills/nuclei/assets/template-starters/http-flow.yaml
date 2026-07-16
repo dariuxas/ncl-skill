@@ -1,0 +1,36 @@
+id: change-me-http-flow
+
+info:
+  name: Change Me Product - Conditional HTTP Flow
+  author: change-me
+  severity: info
+  description: Demonstrates named Flow requests with an internal detection gate. Replace every change-me value before use.
+  tags: change-me,http,flow
+
+flow: http("detect") && http("verify")
+
+http:
+  - id: detect
+    method: GET
+    path:
+      - "{{RootURL}}/change-me-detect"
+    matchers:
+      - type: word
+        part: body
+        internal: true
+        words:
+          - "change-me-product-marker"
+
+  - id: verify
+    method: GET
+    path:
+      - "{{RootURL}}/change-me-verify"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: body
+        words:
+          - "change-me-specific-proof"

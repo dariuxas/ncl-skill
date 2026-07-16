@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nuclei"
+  short_description: "Build and operate advanced Nuclei scans"
+  default_prompt: "Use $nuclei to design and validate an advanced Nuclei template for an authorized target."

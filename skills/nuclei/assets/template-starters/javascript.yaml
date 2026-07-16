@@ -1,0 +1,33 @@
+# Custom JavaScript templates require signing on Nuclei v3.11+.
+# Replace placeholders, review all module behavior and destinations, then sign.
+id: change-me-javascript-detection
+
+info:
+  name: Change Me Service - JavaScript Protocol Detection
+  author: change-me
+  severity: info
+  description: Demonstrates a bounded Goja network banner check. Replace every change-me value before use.
+  tags: change-me,javascript,network,detection
+
+javascript:
+  - pre-condition: |
+      isPortOpen(Host, Port);
+
+    args:
+      Host: "{{Host}}"
+      Port: "{{Port}}"
+
+    code: |
+      var net = require("nuclei/net");
+      var conn = net.Open("tcp", Host + ":" + Port);
+      conn.SetTimeout(5);
+      var response = conn.RecvString();
+      conn.Close();
+      response;
+
+    matchers:
+      - type: dsl
+        dsl:
+          - "success == true"
+          - "contains(response, 'change-me-service')"
+        condition: and

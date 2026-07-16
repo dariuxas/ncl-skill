@@ -1,0 +1,34 @@
+id: change-me-headless-detection
+
+info:
+  name: Change Me Product - Browser State Detection
+  author: change-me
+  severity: info
+  description: Demonstrates navigation, an explicit wait, and a named browser proof. Replace every change-me value before use.
+  tags: change-me,headless,detection
+
+headless:
+  - steps:
+      - action: navigate
+        args:
+          url: "{{BaseURL}}"
+
+      - action: waitvisible
+        args:
+          selector: "[data-testid='change-me-ready']"
+          timeout: 5
+
+      - action: script
+        name: proof
+        args:
+          code: |
+            () => {
+              const element = document.querySelector("[data-testid='change-me-status']");
+              return element ? element.textContent : "";
+            }
+
+    matchers:
+      - type: word
+        part: proof
+        words:
+          - "change-me-specific-proof"

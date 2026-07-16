@@ -1,0 +1,23 @@
+id: change-me-http-detection
+
+info:
+  name: Change Me Product - HTTP Detection
+  author: change-me
+  severity: info
+  description: Detects a placeholder product marker. Replace every change-me value before use.
+  tags: change-me,http,detection
+
+http:
+  - method: GET
+    path:
+      - "{{RootURL}}/change-me"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: body
+        words:
+          - "change-me-specific-product-marker"

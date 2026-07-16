@@ -1,0 +1,17 @@
+id: change-me-whois-detection
+
+info:
+  name: Change Me Registry - WHOIS Detection
+  author: change-me
+  severity: info
+  description: Demonstrates a WHOIS query and narrow marker match. Replace every change-me value before use.
+  tags: change-me,whois,detection
+
+whois:
+  - query: "{{FQDN}}"
+    server: "whois.change-me.example"
+
+    matchers:
+      - type: word
+        words:
+          - "change-me-specific-marker"

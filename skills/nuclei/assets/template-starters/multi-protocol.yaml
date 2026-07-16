@@ -1,0 +1,24 @@
+id: change-me-multi-protocol
+
+info:
+  name: Change Me Provider - DNS and HTTP Correlation
+  author: change-me
+  severity: info
+  description: Demonstrates ordered DNS-to-HTTP context correlation. Replace every change-me value before use.
+  tags: change-me,dns,http,multi
+
+dns:
+  - name: "{{FQDN}}"
+    type: CNAME
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+
+    matchers:
+      - type: dsl
+        dsl:
+          - "to_lower(trim_suffix(trim_space(dns_cname), '.')) == 'change-me.provider.example'"
+          - "contains(body, 'change-me-unclaimed-marker')"
+        condition: and

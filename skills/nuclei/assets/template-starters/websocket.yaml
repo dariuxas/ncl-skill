@@ -1,0 +1,25 @@
+id: change-me-websocket-detection
+
+info:
+  name: Change Me Product - WebSocket Detection
+  author: change-me
+  severity: info
+  description: Demonstrates one non-destructive WebSocket message. Replace every change-me value and verify response parts before use.
+  tags: change-me,websocket,detection
+
+variables:
+  websocket_origin: "{{replace(replace(RootURL, 'wss://', 'https://'), 'ws://', 'http://')}}"
+
+websocket:
+  - address: "{{RootURL}}/change-me-websocket"
+    headers:
+      Origin: "{{websocket_origin}}"
+    inputs:
+      - data: '{"type":"change-me-ping"}'
+        name: ping
+
+    matchers:
+      - type: word
+        part: response
+        words:
+          - "change-me-pong"

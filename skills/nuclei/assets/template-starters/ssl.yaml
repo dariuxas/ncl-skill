@@ -1,0 +1,18 @@
+id: change-me-ssl-detection
+
+info:
+  name: Change Me Service - TLS Configuration Detection
+  author: change-me
+  severity: info
+  description: Demonstrates a TLS inspection request. Replace the matcher after inspecting current SSL response fields.
+  tags: change-me,ssl,tls,detection
+
+ssl:
+  - address: "{{Host}}:{{Port}}"
+    min_version: tls11
+    max_version: tls11
+
+    matchers:
+      - type: dsl
+        dsl:
+          - "tls_version == 'tls11'"

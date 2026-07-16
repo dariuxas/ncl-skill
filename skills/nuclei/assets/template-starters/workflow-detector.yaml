@@ -1,0 +1,18 @@
+id: change-me-workflow-detector
+
+info:
+  name: Change Me Product - Workflow Detector
+  author: change-me
+  severity: info
+  description: Detector used by the bundled workflow starter. Replace every change-me value before use.
+  tags: change-me,http,detection
+
+http:
+  - method: GET
+    path:
+      - "{{RootURL}}/change-me-detect"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "change-me-product-marker"

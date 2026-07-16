@@ -1,0 +1,21 @@
+id: change-me-dns-detection
+
+info:
+  name: Change Me Provider - DNS Detection
+  author: change-me
+  severity: info
+  description: Demonstrates a CNAME answer matcher. Replace every change-me value before use.
+  tags: change-me,dns,detection
+
+dns:
+  - name: "{{FQDN}}"
+    type: CNAME
+    class: inet
+    recursion: true
+    retries: 2
+
+    matchers:
+      - type: word
+        part: answer
+        words:
+          - "change-me.provider.example."

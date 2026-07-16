@@ -1,0 +1,37 @@
+id: change-me-http-fuzzing
+
+info:
+  name: Change Me Product - Targeted DAST Rule
+  author: change-me
+  severity: info
+  description: Demonstrates a tightly filtered DAST mutation. Replace every change-me value and use only on authorized targets.
+  tags: change-me,http,dast,fuzz
+
+http:
+  - pre-condition:
+      - type: dsl
+        dsl:
+          - "method == 'GET'"
+
+    fuzzing:
+      - part: query
+        type: replace
+        mode: single
+        keys-regex:
+          - "(?i)^(redirect|return|next)$"
+        fuzz:
+          - "https://change-me.invalid/"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 301
+          - 302
+          - 303
+          - 307
+          - 308
+      - type: regex
+        part: header
+        regex:
+          - '(?mi)^Location:\s*https://change-me\.invalid/'
